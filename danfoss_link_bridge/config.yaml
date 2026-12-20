@@ -8,8 +8,6 @@ arch:
   - amd64
 image: ghcr.io/jacob-steentoft/danfoss-link-bridge-addon
 init: false
-startup: application
-boot: auto
 stage: experimental
 services:
   - mqtt:need
