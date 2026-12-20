@@ -1,0 +1,66 @@
+{
+ "note": "Synthetic: answers to writes, in the shapes a controller (firmware 4.2.1797) gives (status 200 each). Rooms and zones answer with the whole object (not repeated here).",
+ "PUT /api/modes/athome {rooms:[0,1,2,3,5,6,7,9],state:Active,type:AtHome}": {
+  "endTime": "2026-11-05T06:00:00",
+  "rooms": [
+   0,
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   9
+  ],
+  "startTime": "2026-11-04T18:41:30",
+  "state": "Active",
+  "type": "AtHome"
+ },
+ "PUT /api/modes/athome {state:Inactive,type:AtHome}": {
+  "state": "Inactive",
+  "type": "AtHome"
+ },
+ "PUT /api/modes/vacation {endTime:2026-12-12T08:10:00,startTime:2026-12-11T08:10:00,state:Active,type:Vacation}": {
+  "endTime": "2026-12-12T08:10:00",
+  "startTime": "2026-12-11T08:10:00",
+  "state": "Planned",
+  "type": "Vacation"
+ },
+ "PUT /api/modes/vacation {state:Inactive,type:Vacation}": {
+  "state": "Inactive",
+  "type": "Vacation"
+ },
+ "PUT /api/modes/pause {endTime:2026-11-04T18:53:00,state:Active,type:Pause}": {
+  "endTime": "2026-11-04T18:53:00",
+  "startTime": "2026-11-04T18:43:21",
+  "state": "Active",
+  "type": "Pause"
+ },
+ "PUT /api/modes/pause {state:Inactive,type:Pause}": {
+  "state": "Inactive",
+  "type": "Pause"
+ },
+ "PATCH /api/settings/temperature {vacationTemperature:{setpoint:16.5}}": {
+  "pauseTemperature": {
+   "maxSetpoint": 10.0,
+   "minSetpoint": 4.0,
+   "setpoint": 6.0
+  },
+  "temperatureScale": "Celcius",
+  "vacationTemperature": {
+   "maxSetpoint": 35.0,
+   "minSetpoint": 5.0,
+   "setpoint": 16.5
+  }
+ },
+ "PATCH /api/alarms/119 {id:119,isRead:true}": {
+  "createdDate": "2026-10-28T04:42:51",
+  "descriptionTextId": "IDS_UA2_ALERTDETAILS_BATTERY_LOW_DESCRIPTION",
+  "id": 119,
+  "isRead": true,
+  "level": "Notice",
+  "node": "RS-007",
+  "room": "Bathroom 1",
+  "titleTextId": "IDS_UA1_ALERTVIEWER_BATTERY_LOW_ALERT"
+ }
+}

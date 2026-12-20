@@ -1,0 +1,12 @@
+{
+ "path": "/api/modes/boost",
+ "status": 200,
+ "status_description": "OK",
+ "headers": [],
+ "envelope_repaired": false,
+ "body": {
+  "state": "Inactive",
+  "type": "Boost"
+ },
+ "frame": "{\"id\":24,\"cc_time\":53,\"data\":{\"type\":\"JsonWebResponse\",\"data\":{\"headers\":[],\"status\":200,\"statusDescription\":\"OK\",\"content\":{\"state\":\"Inactive\",\"type\":\"Boost\"}}}}"
+}

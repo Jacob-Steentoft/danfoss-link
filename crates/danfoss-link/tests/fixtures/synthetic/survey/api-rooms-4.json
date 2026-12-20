@@ -1,0 +1,201 @@
+{
+ "path": "/api/rooms/4",
+ "status": 200,
+ "status_description": "OK",
+ "headers": [],
+ "envelope_repaired": false,
+ "body": {
+  "ambientTemperature": 23.1,
+  "hasTemperatureSensor": true,
+  "id": 4,
+  "maxSetpoint": 35.0,
+  "minSetpoint": 6.0,
+  "mode": "Manual",
+  "name": "Bathroom 2",
+  "regulation": {
+   "atHomeSetpoint": 20.0,
+   "awaySetpoint": 16.0,
+   "manualSetpoint": 24.0,
+   "type": "Manual"
+  },
+  "regulationState": "Heating",
+  "schedule": {
+   "friday": [
+    {
+     "endTimeFromMidnight": "07:00:00",
+     "startTimeFromMidnight": "00:00:00",
+     "state": "Away"
+    },
+    {
+     "endTimeFromMidnight": "08:00:00",
+     "startTimeFromMidnight": "07:00:00",
+     "state": "AtHome"
+    },
+    {
+     "endTimeFromMidnight": "16:00:00",
+     "startTimeFromMidnight": "08:00:00",
+     "state": "Away"
+    },
+    {
+     "endTimeFromMidnight": "22:00:00",
+     "startTimeFromMidnight": "16:00:00",
+     "state": "AtHome"
+    },
+    {
+     "endTimeFromMidnight": "1.00:00:00",
+     "startTimeFromMidnight": "22:00:00",
+     "state": "Away"
+    }
+   ],
+   "monday": [
+    {
+     "endTimeFromMidnight": "07:00:00",
+     "startTimeFromMidnight": "00:00:00",
+     "state": "Away"
+    },
+    {
+     "endTimeFromMidnight": "08:00:00",
+     "startTimeFromMidnight": "07:00:00",
+     "state": "AtHome"
+    },
+    {
+     "endTimeFromMidnight": "16:00:00",
+     "startTimeFromMidnight": "08:00:00",
+     "state": "Away"
+    },
+    {
+     "endTimeFromMidnight": "22:00:00",
+     "startTimeFromMidnight": "16:00:00",
+     "state": "AtHome"
+    },
+    {
+     "endTimeFromMidnight": "1.00:00:00",
+     "startTimeFromMidnight": "22:00:00",
+     "state": "Away"
+    }
+   ],
+   "saturday": [
+    {
+     "endTimeFromMidnight": "07:30:00",
+     "startTimeFromMidnight": "00:00:00",
+     "state": "Away"
+    },
+    {
+     "endTimeFromMidnight": "22:00:00",
+     "startTimeFromMidnight": "07:30:00",
+     "state": "AtHome"
+    },
+    {
+     "endTimeFromMidnight": "1.00:00:00",
+     "startTimeFromMidnight": "22:00:00",
+     "state": "Away"
+    }
+   ],
+   "sunday": [
+    {
+     "endTimeFromMidnight": "07:30:00",
+     "startTimeFromMidnight": "00:00:00",
+     "state": "Away"
+    },
+    {
+     "endTimeFromMidnight": "22:00:00",
+     "startTimeFromMidnight": "07:30:00",
+     "state": "AtHome"
+    },
+    {
+     "endTimeFromMidnight": "1.00:00:00",
+     "startTimeFromMidnight": "22:00:00",
+     "state": "Away"
+    }
+   ],
+   "thursday": [
+    {
+     "endTimeFromMidnight": "07:00:00",
+     "startTimeFromMidnight": "00:00:00",
+     "state": "Away"
+    },
+    {
+     "endTimeFromMidnight": "08:00:00",
+     "startTimeFromMidnight": "07:00:00",
+     "state": "AtHome"
+    },
+    {
+     "endTimeFromMidnight": "16:00:00",
+     "startTimeFromMidnight": "08:00:00",
+     "state": "Away"
+    },
+    {
+     "endTimeFromMidnight": "22:00:00",
+     "startTimeFromMidnight": "16:00:00",
+     "state": "AtHome"
+    },
+    {
+     "endTimeFromMidnight": "1.00:00:00",
+     "startTimeFromMidnight": "22:00:00",
+     "state": "Away"
+    }
+   ],
+   "tuesday": [
+    {
+     "endTimeFromMidnight": "07:00:00",
+     "startTimeFromMidnight": "00:00:00",
+     "state": "Away"
+    },
+    {
+     "endTimeFromMidnight": "08:00:00",
+     "startTimeFromMidnight": "07:00:00",
+     "state": "AtHome"
+    },
+    {
+     "endTimeFromMidnight": "16:00:00",
+     "startTimeFromMidnight": "08:00:00",
+     "state": "Away"
+    },
+    {
+     "endTimeFromMidnight": "22:00:00",
+     "startTimeFromMidnight": "16:00:00",
+     "state": "AtHome"
+    },
+    {
+     "endTimeFromMidnight": "1.00:00:00",
+     "startTimeFromMidnight": "22:00:00",
+     "state": "Away"
+    }
+   ],
+   "wednesday": [
+    {
+     "endTimeFromMidnight": "07:00:00",
+     "startTimeFromMidnight": "00:00:00",
+     "state": "Away"
+    },
+    {
+     "endTimeFromMidnight": "08:00:00",
+     "startTimeFromMidnight": "07:00:00",
+     "state": "AtHome"
+    },
+    {
+     "endTimeFromMidnight": "16:00:00",
+     "startTimeFromMidnight": "08:00:00",
+     "state": "Away"
+    },
+    {
+     "endTimeFromMidnight": "22:00:00",
+     "startTimeFromMidnight": "16:00:00",
+     "state": "AtHome"
+    },
+    {
+     "endTimeFromMidnight": "1.00:00:00",
+     "startTimeFromMidnight": "22:00:00",
+     "state": "Away"
+    }
+   ]
+  },
+  "setpoint": {
+   "temperature": 24.0,
+   "type": "Adjustable"
+  },
+  "state": "Normal",
+  "zone": "None"
+ },
+ "frame": "{\"id\":13,\"cc_time\":141,\"data\":{\"type\":\"JsonWebResponse\",\"data\":{\"headers\":[],\"status\":200,\"statusDescription\":\"OK\",\"content\":{\"ambientTemperature\":23.1,\"id\":4,\"maxSetpoint\":35.0,\"minSetpoint\":6.0,\"name\":\"Bathroom 2\",\"regulation\":{\"atHomeSetpoint\":20.0,\"awaySetpoint\":16.0,\"manualSetpoint\":24.0,\"type\":\"Manual\"},\"regulationState\":\"Heating\",\"schedule\":{\"monday\":[{\"state\":\"Away\",\"endTimeFromMidnight\":\"07:00:00\",\"startTimeFromMidnight\":\"00:00:00\"},{\"state\":\"AtHome\",\"endTimeFromMidnight\":\"08:00:00\",\"startTimeFromMidnight\":\"07:00:00\"},{\"state\":\"Away\",\"endTimeFromMidnight\":\"16:00:00\",\"startTimeFromMidnight\":\"08:00:00\"},{\"state\":\"AtHome\",\"endTimeFromMidnight\":\"22:00:00\",\"startTimeFromMidnight\":\"16:00:00\"},{\"state\":\"Away\",\"endTimeFromMidnight\":\"1.00:00:00\",\"startTimeFromMidnight\":\"22:00:00\"}],\"tuesday\":[{\"state\":\"Away\",\"endTimeFromMidnight\":\"07:00:00\",\"startTimeFromMidnight\":\"00:00:00\"},{\"state\":\"AtHome\",\"endTimeFromMidnight\":\"08:00:00\",\"startTimeFromMidnight\":\"07:00:00\"},{\"state\":\"Away\",\"endTimeFromMidnight\":\"16:00:00\",\"startTimeFromMidnight\":\"08:00:00\"},{\"state\":\"AtHome\",\"endTimeFromMidnight\":\"22:00:00\",\"startTimeFromMidnight\":\"16:00:00\"},{\"state\":\"Away\",\"endTimeFromMidnight\":\"1.00:00:00\",\"startTimeFromMidnight\":\"22:00:00\"}],\"wednesday\":[{\"state\":\"Away\",\"endTimeFromMidnight\":\"07:00:00\",\"startTimeFromMidnight\":\"00:00:00\"},{\"state\":\"AtHome\",\"endTimeFromMidnight\":\"08:00:00\",\"startTimeFromMidnight\":\"07:00:00\"},{\"state\":\"Away\",\"endTimeFromMidnight\":\"16:00:00\",\"startTimeFromMidnight\":\"08:00:00\"},{\"state\":\"AtHome\",\"endTimeFromMidnight\":\"22:00:00\",\"startTimeFromMidnight\":\"16:00:00\"},{\"state\":\"Away\",\"endTimeFromMidnight\":\"1.00:00:00\",\"startTimeFromMidnight\":\"22:00:00\"}],\"thursday\":[{\"state\":\"Away\",\"endTimeFromMidnight\":\"07:00:00\",\"startTimeFromMidnight\":\"00:00:00\"},{\"state\":\"AtHome\",\"endTimeFromMidnight\":\"08:00:00\",\"startTimeFromMidnight\":\"07:00:00\"},{\"state\":\"Away\",\"endTimeFromMidnight\":\"16:00:00\",\"startTimeFromMidnight\":\"08:00:00\"},{\"state\":\"AtHome\",\"endTimeFromMidnight\":\"22:00:00\",\"startTimeFromMidnight\":\"16:00:00\"},{\"state\":\"Away\",\"endTimeFromMidnight\":\"1.00:00:00\",\"startTimeFromMidnight\":\"22:00:00\"}],\"friday\":[{\"state\":\"Away\",\"endTimeFromMidnight\":\"07:00:00\",\"startTimeFromMidnight\":\"00:00:00\"},{\"state\":\"AtHome\",\"endTimeFromMidnight\":\"08:00:00\",\"startTimeFromMidnight\":\"07:00:00\"},{\"state\":\"Away\",\"endTimeFromMidnight\":\"16:00:00\",\"startTimeFromMidnight\":\"08:00:00\"},{\"state\":\"AtHome\",\"endTimeFromMidnight\":\"22:00:00\",\"startTimeFromMidnight\":\"16:00:00\"},{\"state\":\"Away\",\"endTimeFromMidnight\":\"1.00:00:00\",\"startTimeFromMidnight\":\"22:00:00\"}],\"saturday\":[{\"state\":\"Away\",\"endTimeFromMidnight\":\"07:30:00\",\"startTimeFromMidnight\":\"00:00:00\"},{\"state\":\"AtHome\",\"endTimeFromMidnight\":\"22:00:00\",\"startTimeFromMidnight\":\"07:30:00\"},{\"state\":\"Away\",\"endTimeFromMidnight\":\"1.00:00:00\",\"startTimeFromMidnight\":\"22:00:00\"}],\"sunday\":[{\"state\":\"Away\",\"endTimeFromMidnight\":\"07:30:00\",\"startTimeFromMidnight\":\"00:00:00\"},{\"state\":\"AtHome\",\"endTimeFromMidnight\":\"22:00:00\",\"startTimeFromMidnight\":\"07:30:00\"},{\"state\":\"Away\",\"endTimeFromMidnight\":\"1.00:00:00\",\"startTimeFromMidnight\":\"22:00:00\"}]},\"setpoint\":{\"temperature\":24.0,\"type\":\"Adjustable\"},\"state\":\"Normal\",\"zone\":\"None\",\"mode\":\"Manual\",\"hasTemperatureSensor\":true}}}}"
+}

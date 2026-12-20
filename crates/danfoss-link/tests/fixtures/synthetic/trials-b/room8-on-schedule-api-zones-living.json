@@ -1,0 +1,191 @@
+{
+ "when": "room8-on-schedule",
+ "path": "/api/zones/living",
+ "status": 200,
+ "body": {
+  "name": "Living",
+  "regulationType": "Schedule",
+  "rooms": [
+   0,
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   9
+  ],
+  "schedule": {
+   "friday": [
+    {
+     "endTimeFromMidnight": "06:00:00",
+     "startTimeFromMidnight": "00:00:00",
+     "state": "Away"
+    },
+    {
+     "endTimeFromMidnight": "08:00:00",
+     "startTimeFromMidnight": "06:00:00",
+     "state": "AtHome"
+    },
+    {
+     "endTimeFromMidnight": "16:00:00",
+     "startTimeFromMidnight": "08:00:00",
+     "state": "Away"
+    },
+    {
+     "endTimeFromMidnight": "22:00:00",
+     "startTimeFromMidnight": "16:00:00",
+     "state": "AtHome"
+    },
+    {
+     "endTimeFromMidnight": "1.00:00:00",
+     "startTimeFromMidnight": "22:00:00",
+     "state": "Away"
+    }
+   ],
+   "monday": [
+    {
+     "endTimeFromMidnight": "06:00:00",
+     "startTimeFromMidnight": "00:00:00",
+     "state": "Away"
+    },
+    {
+     "endTimeFromMidnight": "08:00:00",
+     "startTimeFromMidnight": "06:00:00",
+     "state": "AtHome"
+    },
+    {
+     "endTimeFromMidnight": "16:00:00",
+     "startTimeFromMidnight": "08:00:00",
+     "state": "Away"
+    },
+    {
+     "endTimeFromMidnight": "22:00:00",
+     "startTimeFromMidnight": "16:00:00",
+     "state": "AtHome"
+    },
+    {
+     "endTimeFromMidnight": "1.00:00:00",
+     "startTimeFromMidnight": "22:00:00",
+     "state": "Away"
+    }
+   ],
+   "saturday": [
+    {
+     "endTimeFromMidnight": "07:00:00",
+     "startTimeFromMidnight": "00:00:00",
+     "state": "Away"
+    },
+    {
+     "endTimeFromMidnight": "22:00:00",
+     "startTimeFromMidnight": "07:00:00",
+     "state": "AtHome"
+    },
+    {
+     "endTimeFromMidnight": "1.00:00:00",
+     "startTimeFromMidnight": "22:00:00",
+     "state": "Away"
+    }
+   ],
+   "sunday": [
+    {
+     "endTimeFromMidnight": "07:00:00",
+     "startTimeFromMidnight": "00:00:00",
+     "state": "Away"
+    },
+    {
+     "endTimeFromMidnight": "22:00:00",
+     "startTimeFromMidnight": "07:00:00",
+     "state": "AtHome"
+    },
+    {
+     "endTimeFromMidnight": "1.00:00:00",
+     "startTimeFromMidnight": "22:00:00",
+     "state": "Away"
+    }
+   ],
+   "thursday": [
+    {
+     "endTimeFromMidnight": "06:00:00",
+     "startTimeFromMidnight": "00:00:00",
+     "state": "Away"
+    },
+    {
+     "endTimeFromMidnight": "08:00:00",
+     "startTimeFromMidnight": "06:00:00",
+     "state": "AtHome"
+    },
+    {
+     "endTimeFromMidnight": "16:00:00",
+     "startTimeFromMidnight": "08:00:00",
+     "state": "Away"
+    },
+    {
+     "endTimeFromMidnight": "22:00:00",
+     "startTimeFromMidnight": "16:00:00",
+     "state": "AtHome"
+    },
+    {
+     "endTimeFromMidnight": "1.00:00:00",
+     "startTimeFromMidnight": "22:00:00",
+     "state": "Away"
+    }
+   ],
+   "tuesday": [
+    {
+     "endTimeFromMidnight": "06:00:00",
+     "startTimeFromMidnight": "00:00:00",
+     "state": "Away"
+    },
+    {
+     "endTimeFromMidnight": "08:00:00",
+     "startTimeFromMidnight": "06:00:00",
+     "state": "AtHome"
+    },
+    {
+     "endTimeFromMidnight": "16:00:00",
+     "startTimeFromMidnight": "08:00:00",
+     "state": "Away"
+    },
+    {
+     "endTimeFromMidnight": "22:00:00",
+     "startTimeFromMidnight": "16:00:00",
+     "state": "AtHome"
+    },
+    {
+     "endTimeFromMidnight": "1.00:00:00",
+     "startTimeFromMidnight": "22:00:00",
+     "state": "Away"
+    }
+   ],
+   "wednesday": [
+    {
+     "endTimeFromMidnight": "06:00:00",
+     "startTimeFromMidnight": "00:00:00",
+     "state": "Away"
+    },
+    {
+     "endTimeFromMidnight": "08:00:00",
+     "startTimeFromMidnight": "06:00:00",
+     "state": "AtHome"
+    },
+    {
+     "endTimeFromMidnight": "16:00:00",
+     "startTimeFromMidnight": "08:00:00",
+     "state": "Away"
+    },
+    {
+     "endTimeFromMidnight": "22:00:00",
+     "startTimeFromMidnight": "16:00:00",
+     "state": "AtHome"
+    },
+    {
+     "endTimeFromMidnight": "1.00:00:00",
+     "startTimeFromMidnight": "22:00:00",
+     "state": "Away"
+    }
+   ]
+  }
+ },
+ "frame": "{\"id\":4,\"cc_time\":138,\"data\":{\"type\":\"JsonWebResponse\",\"data\":{\"headers\":[],\"status\":200,\"statusDescription\":\"OK\",\"content\":{\"name\":\"Living\",\"regulationType\":\"Schedule\",\"rooms\":[0,1,2,3,5,6,7,9],\"schedule\":{\"monday\":[{\"state\":\"Away\",\"endTimeFromMidnight\":\"06:00:00\",\"startTimeFromMidnight\":\"00:00:00\"},{\"state\":\"AtHome\",\"endTimeFromMidnight\":\"08:00:00\",\"startTimeFromMidnight\":\"06:00:00\"},{\"state\":\"Away\",\"endTimeFromMidnight\":\"16:00:00\",\"startTimeFromMidnight\":\"08:00:00\"},{\"state\":\"AtHome\",\"endTimeFromMidnight\":\"22:00:00\",\"startTimeFromMidnight\":\"16:00:00\"},{\"state\":\"Away\",\"endTimeFromMidnight\":\"1.00:00:00\",\"startTimeFromMidnight\":\"22:00:00\"}],\"tuesday\":[{\"state\":\"Away\",\"endTimeFromMidnight\":\"06:00:00\",\"startTimeFromMidnight\":\"00:00:00\"},{\"state\":\"AtHome\",\"endTimeFromMidnight\":\"08:00:00\",\"startTimeFromMidnight\":\"06:00:00\"},{\"state\":\"Away\",\"endTimeFromMidnight\":\"16:00:00\",\"startTimeFromMidnight\":\"08:00:00\"},{\"state\":\"AtHome\",\"endTimeFromMidnight\":\"22:00:00\",\"startTimeFromMidnight\":\"16:00:00\"},{\"state\":\"Away\",\"endTimeFromMidnight\":\"1.00:00:00\",\"startTimeFromMidnight\":\"22:00:00\"}],\"wednesday\":[{\"state\":\"Away\",\"endTimeFromMidnight\":\"06:00:00\",\"startTimeFromMidnight\":\"00:00:00\"},{\"state\":\"AtHome\",\"endTimeFromMidnight\":\"08:00:00\",\"startTimeFromMidnight\":\"06:00:00\"},{\"state\":\"Away\",\"endTimeFromMidnight\":\"16:00:00\",\"startTimeFromMidnight\":\"08:00:00\"},{\"state\":\"AtHome\",\"endTimeFromMidnight\":\"22:00:00\",\"startTimeFromMidnight\":\"16:00:00\"},{\"state\":\"Away\",\"endTimeFromMidnight\":\"1.00:00:00\",\"startTimeFromMidnight\":\"22:00:00\"}],\"thursday\":[{\"state\":\"Away\",\"endTimeFromMidnight\":\"06:00:00\",\"startTimeFromMidnight\":\"00:00:00\"},{\"state\":\"AtHome\",\"endTimeFromMidnight\":\"08:00:00\",\"startTimeFromMidnight\":\"06:00:00\"},{\"state\":\"Away\",\"endTimeFromMidnight\":\"16:00:00\",\"startTimeFromMidnight\":\"08:00:00\"},{\"state\":\"AtHome\",\"endTimeFromMidnight\":\"22:00:00\",\"startTimeFromMidnight\":\"16:00:00\"},{\"state\":\"Away\",\"endTimeFromMidnight\":\"1.00:00:00\",\"startTimeFromMidnight\":\"22:00:00\"}],\"friday\":[{\"state\":\"Away\",\"endTimeFromMidnight\":\"06:00:00\",\"startTimeFromMidnight\":\"00:00:00\"},{\"state\":\"AtHome\",\"endTimeFromMidnight\":\"08:00:00\",\"startTimeFromMidnight\":\"06:00:00\"},{\"state\":\"Away\",\"endTimeFromMidnight\":\"16:00:00\",\"startTimeFromMidnight\":\"08:00:00\"},{\"state\":\"AtHome\",\"endTimeFromMidnight\":\"22:00:00\",\"startTimeFromMidnight\":\"16:00:00\"},{\"state\":\"Away\",\"endTimeFromMidnight\":\"1.00:00:00\",\"startTimeFromMidnight\":\"22:00:00\"}],\"saturday\":[{\"state\":\"Away\",\"endTimeFromMidnight\":\"07:00:00\",\"startTimeFromMidnight\":\"00:00:00\"},{\"state\":\"AtHome\",\"endTimeFromMidnight\":\"22:00:00\",\"startTimeFromMidnight\":\"07:00:00\"},{\"state\":\"Away\",\"endTimeFromMidnight\":\"1.00:00:00\",\"startTimeFromMidnight\":\"22:00:00\"}],\"sunday\":[{\"state\":\"Away\",\"endTimeFromMidnight\":\"07:00:00\",\"startTimeFromMidnight\":\"00:00:00\"},{\"state\":\"AtHome\",\"endTimeFromMidnight\":\"22:00:00\",\"startTimeFromMidnight\":\"07:00:00\"},{\"state\":\"Away\",\"endTimeFromMidnight\":\"1.00:00:00\",\"startTimeFromMidnight\":\"22:00:00\"}]}}}}}"
+}

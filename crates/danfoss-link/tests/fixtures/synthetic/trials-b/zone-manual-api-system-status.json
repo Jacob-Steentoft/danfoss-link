@@ -1,0 +1,10 @@
+{
+ "when": "zone-manual",
+ "path": "/api/system/status",
+ "status": 200,
+ "body": {
+  "currentState": "Manual",
+  "outdoorTemperature": 3.1
+ },
+ "frame": "{\"id\":2,\"cc_time\":56,\"data\":{\"type\":\"JsonWebResponse\",\"data\":{\"headers\":[],\"status\":200,\"statusDescription\":\"OK\",\"content\":{\"currentState\":\"Manual\",\"outdoorTemperature\":3.1}}}}"
+}

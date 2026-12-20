@@ -1,0 +1,228 @@
+{
+ "when": "room8-on-schedule",
+ "path": "/api/rooms",
+ "status": 200,
+ "body": [
+  {
+   "ambientTemperature": 20.2,
+   "hasTemperatureSensor": true,
+   "id": 0,
+   "maxSetpoint": 35.0,
+   "minSetpoint": 6.0,
+   "mode": "Schedule",
+   "name": "Kitchen",
+   "regulation": {
+    "atHomeSetpoint": 20.0,
+    "awaySetpoint": 16.0,
+    "manualSetpoint": 18.0,
+    "type": "Schedule"
+   },
+   "regulationState": "Deadband",
+   "setpoint": {
+    "temperature": 20.0,
+    "type": "Adjustable"
+   },
+   "state": "Normal",
+   "zone": "Living"
+  },
+  {
+   "ambientTemperature": 20.1,
+   "hasTemperatureSensor": true,
+   "id": 1,
+   "maxSetpoint": 35.0,
+   "minSetpoint": 6.0,
+   "mode": "Schedule",
+   "name": "Study",
+   "regulation": {
+    "atHomeSetpoint": 21.0,
+    "awaySetpoint": 16.0,
+    "manualSetpoint": 20.0,
+    "type": "Schedule"
+   },
+   "regulationState": "Heating",
+   "setpoint": {
+    "temperature": 21.0,
+    "type": "Adjustable"
+   },
+   "state": "Normal",
+   "zone": "Living"
+  },
+  {
+   "ambientTemperature": 20.2,
+   "hasTemperatureSensor": true,
+   "id": 2,
+   "maxSetpoint": 35.0,
+   "minSetpoint": 6.0,
+   "mode": "Schedule",
+   "name": "Bedroom",
+   "regulation": {
+    "atHomeSetpoint": 21.0,
+    "awaySetpoint": 16.0,
+    "manualSetpoint": 20.0,
+    "type": "Schedule"
+   },
+   "regulationState": "Heating",
+   "setpoint": {
+    "temperature": 21.0,
+    "type": "Adjustable"
+   },
+   "state": "Normal",
+   "zone": "Living"
+  },
+  {
+   "ambientTemperature": 21.5,
+   "hasTemperatureSensor": true,
+   "id": 3,
+   "maxSetpoint": 35.0,
+   "minSetpoint": 6.0,
+   "mode": "Schedule",
+   "name": "Guest room",
+   "regulation": {
+    "atHomeSetpoint": 21.0,
+    "awaySetpoint": 16.0,
+    "manualSetpoint": 20.0,
+    "type": "Schedule"
+   },
+   "regulationState": "Deadband",
+   "setpoint": {
+    "temperature": 21.0,
+    "type": "Adjustable"
+   },
+   "state": "Normal",
+   "zone": "Living"
+  },
+  {
+   "ambientTemperature": 22.8,
+   "hasTemperatureSensor": true,
+   "id": 4,
+   "maxSetpoint": 35.0,
+   "minSetpoint": 6.0,
+   "mode": "Manual",
+   "name": "Bathroom 2",
+   "regulation": {
+    "atHomeSetpoint": 20.0,
+    "awaySetpoint": 16.0,
+    "manualSetpoint": 24.0,
+    "type": "Manual"
+   },
+   "regulationState": "Heating",
+   "setpoint": {
+    "temperature": 24.0,
+    "type": "Adjustable"
+   },
+   "state": "Normal",
+   "zone": "None"
+  },
+  {
+   "ambientTemperature": 20.9,
+   "hasTemperatureSensor": true,
+   "id": 5,
+   "maxSetpoint": 35.0,
+   "minSetpoint": 6.0,
+   "mode": "Schedule",
+   "name": "Living room",
+   "regulation": {
+    "atHomeSetpoint": 21.0,
+    "awaySetpoint": 16.0,
+    "manualSetpoint": 20.0,
+    "type": "Schedule"
+   },
+   "regulationState": "Deadband",
+   "setpoint": {
+    "temperature": 21.0,
+    "type": "Adjustable"
+   },
+   "state": "Normal",
+   "zone": "Living"
+  },
+  {
+   "ambientTemperature": 20.6,
+   "hasTemperatureSensor": true,
+   "id": 6,
+   "maxSetpoint": 35.0,
+   "minSetpoint": 6.0,
+   "mode": "Schedule",
+   "name": "Dining room",
+   "regulation": {
+    "atHomeSetpoint": 21.0,
+    "awaySetpoint": 16.0,
+    "manualSetpoint": 21.0,
+    "type": "Schedule"
+   },
+   "regulationState": "Deadband",
+   "setpoint": {
+    "temperature": 21.0,
+    "type": "Adjustable"
+   },
+   "state": "Normal",
+   "zone": "Living"
+  },
+  {
+   "ambientTemperature": 20.9,
+   "hasTemperatureSensor": true,
+   "id": 7,
+   "maxSetpoint": 35.0,
+   "minSetpoint": 6.0,
+   "mode": "Schedule",
+   "name": "Playroom",
+   "regulation": {
+    "atHomeSetpoint": 21.0,
+    "awaySetpoint": 16.0,
+    "manualSetpoint": 21.0,
+    "type": "Schedule"
+   },
+   "regulationState": "Deadband",
+   "setpoint": {
+    "temperature": 21.0,
+    "type": "Adjustable"
+   },
+   "state": "Normal",
+   "zone": "Living"
+  },
+  {
+   "ambientTemperature": 20.8,
+   "hasTemperatureSensor": true,
+   "id": 8,
+   "maxSetpoint": 35.0,
+   "minSetpoint": 6.0,
+   "mode": "Schedule",
+   "name": "Bathroom 1",
+   "regulation": {
+    "atHomeSetpoint": 20.0,
+    "awaySetpoint": 16.0,
+    "manualSetpoint": 21.0,
+    "type": "Schedule"
+   },
+   "regulationState": "Deadband",
+   "setpoint": {
+    "temperature": 20.0,
+    "type": "Adjustable"
+   },
+   "state": "Normal",
+   "zone": "None"
+  },
+  {
+   "ambientTemperature": 20.5,
+   "hasTemperatureSensor": true,
+   "id": 9,
+   "maxSetpoint": 35.0,
+   "minSetpoint": 6.0,
+   "mode": "Schedule",
+   "name": "Hall",
+   "regulation": {
+    "atHomeSetpoint": 20.0,
+    "awaySetpoint": 16.0,
+    "manualSetpoint": 20.0,
+    "type": "Schedule"
+   },
+   "regulationState": "Deadband",
+   "setpoint": {
+    "temperature": 20.0,
+    "type": "Adjustable"
+   },
+   "state": "Normal",
+   "zone": "Living"
+  }
+ ],
+ "frame": "{\"id\":3,\"cc_time\":169,\"data\":{\"type\":\"JsonWebResponse\",\"data\":{\"headers\":[],\"status\":200,\"statusDescription\":\"OK\",\"content\":[{\"ambientTemperature\":20.2,\"id\":0,\"maxSetpoint\":35.0,\"minSetpoint\":6.0,\"name\":\"Kitchen\",\"regulation\":{\"atHomeSetpoint\":20.0,\"awaySetpoint\":16.0,\"manualSetpoint\":18.0,\"type\":\"Schedule\"},\"regulationState\":\"Deadband\",\"setpoint\":{\"temperature\":20.0,\"type\":\"Adjustable\"},\"state\":\"Normal\",\"zone\":\"Living\",\"mode\":\"Schedule\",\"hasTemperatureSensor\":true},{\"ambientTemperature\":20.1,\"id\":1,\"maxSetpoint\":35.0,\"minSetpoint\":6.0,\"name\":\"Study\",\"regulation\":{\"atHomeSetpoint\":21.0,\"awaySetpoint\":16.0,\"manualSetpoint\":20.0,\"type\":\"Schedule\"},\"regulationState\":\"Heating\",\"setpoint\":{\"temperature\":21.0,\"type\":\"Adjustable\"},\"state\":\"Normal\",\"zone\":\"Living\",\"mode\":\"Schedule\",\"hasTemperatureSensor\":true},{\"ambientTemperature\":20.2,\"id\":2,\"maxSetpoint\":35.0,\"minSetpoint\":6.0,\"name\":\"Bedroom\",\"regulation\":{\"atHomeSetpoint\":21.0,\"awaySetpoint\":16.0,\"manualSetpoint\":20.0,\"type\":\"Schedule\"},\"regulationState\":\"Heating\",\"setpoint\":{\"temperature\":21.0,\"type\":\"Adjustable\"},\"state\":\"Normal\",\"zone\":\"Living\",\"mode\":\"Schedule\",\"hasTemperatureSensor\":true},{\"ambientTemperature\":21.5,\"id\":3,\"maxSetpoint\":35.0,\"minSetpoint\":6.0,\"name\":\"Guest room\",\"regulation\":{\"atHomeSetpoint\":21.0,\"awaySetpoint\":16.0,\"manualSetpoint\":20.0,\"type\":\"Schedule\"},\"regulationState\":\"Deadband\",\"setpoint\":{\"temperature\":21.0,\"type\":\"Adjustable\"},\"state\":\"Normal\",\"zone\":\"Living\",\"mode\":\"Schedule\",\"hasTemperatureSensor\":true},{\"ambientTemperature\":22.8,\"id\":4,\"maxSetpoint\":35.0,\"minSetpoint\":6.0,\"name\":\"Bathroom 2\",\"regulation\":{\"atHomeSetpoint\":20.0,\"awaySetpoint\":16.0,\"manualSetpoint\":24.0,\"type\":\"Manual\"},\"regulationState\":\"Heating\",\"setpoint\":{\"temperature\":24.0,\"type\":\"Adjustable\"},\"state\":\"Normal\",\"zone\":\"None\",\"mode\":\"Manual\",\"hasTemperatureSensor\":true},{\"ambientTemperature\":20.9,\"id\":5,\"maxSetpoint\":35.0,\"minSetpoint\":6.0,\"name\":\"Living room\",\"regulation\":{\"atHomeSetpoint\":21.0,\"awaySetpoint\":16.0,\"manualSetpoint\":20.0,\"type\":\"Schedule\"},\"regulationState\":\"Deadband\",\"setpoint\":{\"temperature\":21.0,\"type\":\"Adjustable\"},\"state\":\"Normal\",\"zone\":\"Living\",\"mode\":\"Schedule\",\"hasTemperatureSensor\":true},{\"ambientTemperature\":20.6,\"id\":6,\"maxSetpoint\":35.0,\"minSetpoint\":6.0,\"name\":\"Dining room\",\"regulation\":{\"atHomeSetpoint\":21.0,\"awaySetpoint\":16.0,\"manualSetpoint\":21.0,\"type\":\"Schedule\"},\"regulationState\":\"Deadband\",\"setpoint\":{\"temperature\":21.0,\"type\":\"Adjustable\"},\"state\":\"Normal\",\"zone\":\"Living\",\"mode\":\"Schedule\",\"hasTemperatureSensor\":true},{\"ambientTemperature\":20.9,\"id\":7,\"maxSetpoint\":35.0,\"minSetpoint\":6.0,\"name\":\"Playroom\",\"regulation\":{\"atHomeSetpoint\":21.0,\"awaySetpoint\":16.0,\"manualSetpoint\":21.0,\"type\":\"Schedule\"},\"regulationState\":\"Deadband\",\"setpoint\":{\"temperature\":21.0,\"type\":\"Adjustable\"},\"state\":\"Normal\",\"zone\":\"Living\",\"mode\":\"Schedule\",\"hasTemperatureSensor\":true},{\"ambientTemperature\":20.8,\"id\":8,\"maxSetpoint\":35.0,\"minSetpoint\":6.0,\"name\":\"Bathroom 1\",\"regulation\":{\"atHomeSetpoint\":20.0,\"awaySetpoint\":16.0,\"manualSetpoint\":21.0,\"type\":\"Schedule\"},\"regulationState\":\"Deadband\",\"setpoint\":{\"temperature\":20.0,\"type\":\"Adjustable\"},\"state\":\"Normal\",\"zone\":\"None\",\"mode\":\"Schedule\",\"hasTemperatureSensor\":true},{\"ambientTemperature\":20.5,\"id\":9,\"maxSetpoint\":35.0,\"minSetpoint\":6.0,\"name\":\"Hall\",\"regulation\":{\"atHomeSetpoint\":20.0,\"awaySetpoint\":16.0,\"manualSetpoint\":20.0,\"type\":\"Schedule\"},\"regulationState\":\"Deadband\",\"setpoint\":{\"temperature\":20.0,\"type\":\"Adjustable\"},\"state\":\"Normal\",\"zone\":\"Living\",\"mode\":\"Schedule\",\"hasTemperatureSensor\":true}]}}}"
+}

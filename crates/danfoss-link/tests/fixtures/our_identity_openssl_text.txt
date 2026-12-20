@@ -1,0 +1,31 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number: 3068571300123771585 (0x2a95c156e7d602c1)
+        Signature Algorithm: ecdsa-with-SHA256
+        Issuer: CN=Home Assistant
+        Validity
+            Not Before: Dec 15 12:00:00 2026 GMT
+            Not After : Dec 16 12:00:00 2126 GMT
+        Subject: CN=Home Assistant
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (320 bit)
+                pub:
+                    04:64:66:1b:71:e6:85:ec:ab:3f:c5:81:28:06:0e:
+                    54:7d:b3:0b:77:02:01:e8:c0:af:8c:f3:a1:4d:d9:
+                    24:6e:12:77:25:81:a2:f4:cc:87:ec:a5:e3:ba:d6:
+                    bb:93:af:ee:ca:22:72:38:e5:bf:a9:13:85:d8:b3:
+                    d4:eb:e4:27:17:f6:2f:82:7b:a0:eb:06:3c:a3:8f:
+                    70:30:c7:54:15:8e
+                ASN1 OID: brainpoolP320r1
+        X509v3 extensions:
+            X509v3 Subject Key Identifier: 
+                66:92:0A:3A:D0:C3:D6:55:F2:C0:52:51:63:AE:DA:B0:4C:33:6B:38
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Value:
+        30:55:02:29:00:cc:16:17:db:cd:e2:22:dc:b5:1b:ac:20:57:
+        2e:f9:c5:5b:5b:73:da:12:ab:b9:58:6f:d6:e7:12:70:51:01:
+        d2:66:91:c8:b4:76:85:c8:ad:02:28:6d:24:d0:51:59:01:61:
+        3d:70:a2:5d:e8:27:91:bf:f5:d7:0f:38:c9:30:82:4f:b2:37:
+        57:94:2c:77:ef:0e:24:8b:44:83:70:1b:a5:84:69

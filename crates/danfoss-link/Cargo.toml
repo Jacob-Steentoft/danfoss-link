@@ -1,0 +1,117 @@
+[package]
+name = "danfoss-link"
+description = "Pure-Rust client for the Danfoss Link CC heating controller through the vendor's relay: pairing, typed reads and checked writes"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+readme = "README.md"
+documentation = "https://docs.rs/danfoss-link"
+keywords = ["danfoss", "heating", "thermostat", "home-automation", "brainpool"]
+categories = ["api-bindings", "network-programming", "cryptography"]
+include = [
+    "/Cargo.toml",
+    "/README.md",
+    "/LICENSE",
+    "/NOTICE.md",
+    "/src/**",
+    "/examples/**",
+    "/tests/fixtures/captured/*.bin",
+    "/tests/fixtures/synthetic/survey/*.json",
+]
+
+[dependencies]
+# RustCrypto building blocks, the same ones the bp384 crate uses.
+elliptic-curve = { version = "0.14.3", features = ["sec1", "arithmetic", "pkcs8", "ecdh", "pem", "std"] }
+ecdsa = { version = "0.17.1", features = ["der", "algorithm", "pkcs8", "digest"] }
+primefield = "0.14"
+primeorder = "0.14"
+sha2 = "0.11"
+sha1 = "0.11"
+
+# TLS 1.2 (src/tls): record encryption, the PRF, the P-256 key exchange, the async stream.
+aes-gcm = { version = "0.11", features = ["zeroize"] }
+hmac = "0.13"
+p256 = { version = "0.14", features = ["ecdh"] }
+subtle = "2"
+zeroize = "1"
+thiserror = "2"
+# The operating system's random numbers, as a rand_core 0.10 generator.
+getrandom = { version = "0.4", features = ["sys_rng"] }
+tokio = { version = "1", features = ["io-util", "net", "rt", "time", "sync", "macros"] }
+
+# Certificates, public keys and private-key containers (DER and PEM). Same family as the above.
+der = { version = "0.8", features = ["std", "oid", "derive", "pem"] }
+spki = { version = "0.8", features = ["std", "pem"] }
+x509-cert = "0.3"
+pkcs8 = { version = "0.11", features = ["std", "pem"] }
+base64ct = { version = "1", features = ["alloc"] }
+
+# The application protocol (src/proto, relay, client, pairing, credentials).
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+pbkdf2 = { version = "0.13", features = ["hmac"] }
+cbc = "0.2"
+aes = "0.9"
+tracing = "0.1"
+hex = "0.4"
+
+[features]
+# The fake relay and controller (`testing` module) and the server half of the TLS handshake, for tests.
+testing = []
+
+[dev-dependencies]
+tokio = { version = "1", features = ["io-util", "net", "rt", "macros", "time", "process", "sync", "signal"] }
+# Only for one of the Wycheproof files, whose messages are hashed with SHA3-384.
+sha3 = "0.12"
+# Log output of the examples (and of the tests that capture it).
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "env-filter", "std", "ansi"] }
+
+
+[[test]]
+name = "grid"
+required-features = ["testing"]
+
+[[test]]
+name = "wire"
+required-features = ["testing"]
+
+[[test]]
+name = "diag"
+required-features = ["testing"]
+
+[[test]]
+name = "log_secrets"
+required-features = ["testing"]
+
+[[test]]
+name = "log_levels"
+required-features = ["testing"]
+
+[[test]]
+name = "tools"
+required-features = ["testing"]
+
+[[example]]
+name = "fake_grid"
+required-features = ["testing"]
+
+[[test]]
+name = "survey"
+required-features = ["testing"]
+
+[[test]]
+name = "read_model"
+required-features = ["testing"]
+
+[[test]]
+name = "control"
+required-features = ["testing"]
+
+[[test]]
+name = "control_tool"
+required-features = ["testing"]
+
+[package.metadata.docs.rs]
+all-features = true

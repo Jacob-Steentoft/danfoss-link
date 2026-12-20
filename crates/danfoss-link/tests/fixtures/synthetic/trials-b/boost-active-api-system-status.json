@@ -1,0 +1,64 @@
+{
+ "when": "boost-active",
+ "path": "/api/system/status",
+ "status": 200,
+ "body": {
+  "currentState": "AtHome, Boost",
+  "normalSchedule": [
+   {
+    "endTimeFromMidnight": "06:00:00",
+    "startTimeFromMidnight": "00:00:00",
+    "state": "Asleep"
+   },
+   {
+    "endTimeFromMidnight": "08:00:00",
+    "startTimeFromMidnight": "06:00:00",
+    "state": "AtHome"
+   },
+   {
+    "endTimeFromMidnight": "16:00:00",
+    "startTimeFromMidnight": "08:00:00",
+    "state": "Away"
+   },
+   {
+    "endTimeFromMidnight": "22:00:00",
+    "startTimeFromMidnight": "16:00:00",
+    "state": "AtHome"
+   },
+   {
+    "endTimeFromMidnight": "1.00:00:00",
+    "startTimeFromMidnight": "22:00:00",
+    "state": "Asleep"
+   }
+  ],
+  "outdoorTemperature": 3.0,
+  "schedule": [
+   {
+    "endTimeFromMidnight": "06:00:00",
+    "startTimeFromMidnight": "00:00:00",
+    "state": "Asleep"
+   },
+   {
+    "endTimeFromMidnight": "08:00:00",
+    "startTimeFromMidnight": "06:00:00",
+    "state": "AtHome"
+   },
+   {
+    "endTimeFromMidnight": "16:00:00",
+    "startTimeFromMidnight": "08:00:00",
+    "state": "Away"
+   },
+   {
+    "endTimeFromMidnight": "22:00:00",
+    "startTimeFromMidnight": "16:00:00",
+    "state": "AtHome"
+   },
+   {
+    "endTimeFromMidnight": "1.00:00:00",
+    "startTimeFromMidnight": "22:00:00",
+    "state": "Asleep"
+   }
+  ]
+ },
+ "frame": "{\"id\":2,\"cc_time\":83,\"data\":{\"type\":\"JsonWebResponse\",\"data\":{\"headers\":[],\"status\":200,\"statusDescription\":\"OK\",\"content\":{\"currentState\":\"AtHome, Boost\",\"normalSchedule\":[{\"state\":\"Asleep\",\"endTimeFromMidnight\":\"06:00:00\",\"startTimeFromMidnight\":\"00:00:00\"},{\"state\":\"AtHome\",\"endTimeFromMidnight\":\"08:00:00\",\"startTimeFromMidnight\":\"06:00:00\"},{\"state\":\"Away\",\"endTimeFromMidnight\":\"16:00:00\",\"startTimeFromMidnight\":\"08:00:00\"},{\"state\":\"AtHome\",\"endTimeFromMidnight\":\"22:00:00\",\"startTimeFromMidnight\":\"16:00:00\"},{\"state\":\"Asleep\",\"endTimeFromMidnight\":\"1.00:00:00\",\"startTimeFromMidnight\":\"22:00:00\"}],\"outdoorTemperature\":3.0,\"schedule\":[{\"state\":\"Asleep\",\"endTimeFromMidnight\":\"06:00:00\",\"startTimeFromMidnight\":\"00:00:00\"},{\"state\":\"AtHome\",\"endTimeFromMidnight\":\"08:00:00\",\"startTimeFromMidnight\":\"06:00:00\"},{\"state\":\"Away\",\"endTimeFromMidnight\":\"16:00:00\",\"startTimeFromMidnight\":\"08:00:00\"},{\"state\":\"AtHome\",\"endTimeFromMidnight\":\"22:00:00\",\"startTimeFromMidnight\":\"16:00:00\"},{\"state\":\"Asleep\",\"endTimeFromMidnight\":\"1.00:00:00\",\"startTimeFromMidnight\":\"22:00:00\"}]}}}}"
+}

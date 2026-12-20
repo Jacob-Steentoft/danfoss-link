@@ -1,0 +1,18 @@
+{
+ "path": "/api/system/info",
+ "status": 200,
+ "status_description": "OK",
+ "headers": [],
+ "envelope_repaired": false,
+ "body": {
+  "autoUpdateSoftware": true,
+  "brandingType": "Danfoss",
+  "limitPauseDuration": true,
+  "name": "Test house",
+  "serialNo": "0000000000",
+  "systemTime": "2026-11-04T16:49:02+01:00",
+  "uptime": "4.02:37:15",
+  "version": "4.2.1797"
+ },
+ "frame": "{\"id\":1,\"cc_time\":405,\"data\":{\"type\":\"JsonWebResponse\",\"data\":{\"headers\":[],\"status\":200,\"statusDescription\":\"OK\",\"content\":{\"autoUpdateSoftware\":true,\"brandingType\":\"Danfoss\",\"limitPauseDuration\":true,\"name\":\"Test house\",\"serialNo\":\"0000000000\",\"systemTime\":\"2026-11-04T16:49:02+01:00\",\"uptime\":\"4.02:37:15\",\"version\":\"4.2.1797\"}}}}"
+}

@@ -1,0 +1,32 @@
+name: Danfoss Link bridge
+version: "0.1.0"
+slug: danfoss_link_bridge
+description: A Danfoss Link CC floor heating controller in Home Assistant, over MQTT
+url: https://github.com/Jacob-Steentoft/danfoss-link
+arch:
+  - aarch64
+  - amd64
+image: ghcr.io/jacob-steentoft/danfoss-link-bridge-addon
+init: false
+startup: application
+boot: auto
+stage: experimental
+services:
+  - mqtt:need
+options:
+  app_name: Home Assistant
+  poll_seconds: 60
+  read_only: true
+  log_level: info
+  device_name: Danfoss Link
+  topic_prefix: danfoss
+  discovery_prefix: homeassistant
+schema:
+  pairing_code: password?
+  app_name: str
+  poll_seconds: int(20,3600)
+  read_only: bool
+  log_level: list(debug|info|warning|error)
+  device_name: str
+  topic_prefix: str
+  discovery_prefix: str

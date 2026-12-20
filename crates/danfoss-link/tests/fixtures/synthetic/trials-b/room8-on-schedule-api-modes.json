@@ -1,0 +1,24 @@
+{
+ "when": "room8-on-schedule",
+ "path": "/api/modes",
+ "status": 200,
+ "body": [
+  {
+   "state": "Inactive",
+   "type": "AtHome"
+  },
+  {
+   "state": "Inactive",
+   "type": "Vacation"
+  },
+  {
+   "state": "Inactive",
+   "type": "Pause"
+  },
+  {
+   "state": "Inactive",
+   "type": "Boost"
+  }
+ ],
+ "frame": "{\"id\":1,\"cc_time\":67,\"data\":{\"type\":\"JsonWebResponse\",\"data\":{\"headers\":[],\"status\":200,\"statusDescription\":\"OK\",\"content\":[{\"state\":\"Inactive\",\"type\":\"AtHome\"},{\"state\":\"Inactive\",\"type\":\"Vacation\"},{\"state\":\"Inactive\",\"type\":\"Pause\"},{\"state\":\"Inactive\",\"type\":\"Boost\"}]}}}"
+}

@@ -1,0 +1,74 @@
+{
+ "note": "Synthetic: answers to writes, in the shapes a controller (firmware 4.2.1797) gives. Status 200 unless said. Rooms and zones answer with the whole object (not repeated).",
+ "PATCH /api/rooms/9 {id:9,regulation:{atHomeSetpoint:20.5,awaySetpoint:16.5}}": "200, the room; both keys taken in one request; target followed atHomeSetpoint (at-home period)",
+ "PATCH /api/rooms/9 {id:9,regulation:{manualSetpoint:20.5}}": "200, the room; manualSetpoint 20.5, target unchanged (room on Schedule)",
+ "PATCH /api/rooms/8 {id:8,schedule:{all seven days}}": "200, the room",
+ "PATCH /api/zones/living {name:Living,schedule:{all seven days}}": "200, the zone",
+ "PATCH /api/rooms/8 {id:8,regulation:{type:Schedule}}": "200, the room: mode Schedule, target 20 (its schedule's at-home), manualSetpoint kept 21",
+ "PATCH /api/rooms/8 {id:8,regulation:{type:Manual}}": "200, the room: mode Manual, target 21 (= manualSetpoint)",
+ "PATCH /api/rooms/8 {id:8,setpoint:{temperature:21.5}} (room on Manual)": "200, the room: target 21.5 and manualSetpoint 21.5",
+ "PATCH /api/zones/living {name:Living,regulationType:Manual}": {
+  "name": "Living",
+  "regulationType": "Manual",
+  "rooms": [
+   0,
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   9
+  ],
+  "schedule": "..."
+ },
+ "PATCH /api/settings/temperature {pauseTemperature:{setpoint:6.5}}": {
+  "pauseTemperature": {
+   "maxSetpoint": 10.0,
+   "minSetpoint": 4.0,
+   "setpoint": 6.5
+  },
+  "temperatureScale": "Celcius",
+  "vacationTemperature": {
+   "maxSetpoint": 35.0,
+   "minSetpoint": 5.0,
+   "setpoint": 16.0
+  }
+ },
+ "side effect of the pause temperature write": "every room's minSetpoint went from 6.0 to 6.5 and stayed 6.5 after the pause temperature was written back to 6.0",
+ "PUT /api/modes/vacation {state:Active,type:Vacation}": {
+  "startTime": "2026-11-04T19:15:51",
+  "state": "Active",
+  "type": "Vacation"
+ },
+ "PUT /api/modes/vacation {endTime:2026-11-04T19:21:00,startTime:2026-11-04T19:18:00,state:Active,type:Vacation}": {
+  "endTime": "2026-11-04T19:21:00",
+  "startTime": "2026-11-04T19:18:00",
+  "state": "Planned",
+  "type": "Vacation"
+ },
+ "PUT /api/modes/pause {state:Active,type:Pause} (no end)": {
+  "status": 400,
+  "body": {
+   "errorMessages": [
+    "Pause mode can't run with no end time when a HRV or heat pump is connected to the system."
+   ]
+  }
+ },
+ "PUT /api/modes/pause {endTime:2026-11-04T19:25:00,state:Active,type:Pause}": {
+  "endTime": "2026-11-04T19:25:00",
+  "startTime": "2026-11-04T19:22:01",
+  "state": "Active",
+  "type": "Pause"
+ },
+ "PUT /api/modes/boost {state:Active,type:Boost}": {
+  "endTime": "2026-11-04T21:25:36",
+  "startTime": "2026-11-04T19:25:36",
+  "state": "Active",
+  "type": "Boost"
+ },
+ "PUT /api/modes/boost {state:Inactive,type:Boost}": {
+  "state": "Inactive",
+  "type": "Boost"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "path": "/api/settings/temperature",
+ "status": 200,
+ "status_description": "OK",
+ "headers": [],
+ "envelope_repaired": false,
+ "body": {
+  "pauseTemperature": {
+   "maxSetpoint": 10.0,
+   "minSetpoint": 4.0,
+   "setpoint": 6.0
+  },
+  "temperatureScale": "Celcius",
+  "vacationTemperature": {
+   "maxSetpoint": 35.0,
+   "minSetpoint": 5.0,
+   "setpoint": 16.0
+  }
+ },
+ "frame": "{\"id\":8,\"cc_time\":130,\"data\":{\"type\":\"JsonWebResponse\",\"data\":{\"headers\":[],\"status\":200,\"statusDescription\":\"OK\",\"content\":{\"pauseTemperature\":{\"maxSetpoint\":10.0,\"minSetpoint\":4.0,\"setpoint\":6.0},\"temperatureScale\":\"Celcius\",\"vacationTemperature\":{\"maxSetpoint\":35.0,\"minSetpoint\":5.0,\"setpoint\":16.0}}}}}"
+}

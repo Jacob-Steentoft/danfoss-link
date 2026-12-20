@@ -1,0 +1,12 @@
+{
+ "when": "vacation-planned",
+ "path": "/api/modes/vacation",
+ "status": 200,
+ "body": {
+  "endTime": "2026-12-12T08:10:00",
+  "startTime": "2026-12-11T08:10:00",
+  "state": "Planned",
+  "type": "Vacation"
+ },
+ "frame": "{\"id\":2,\"cc_time\":53,\"data\":{\"type\":\"JsonWebResponse\",\"data\":{\"headers\":[],\"status\":200,\"statusDescription\":\"OK\",\"content\":{\"endTime\":\"2026-12-12T08:10:00\",\"startTime\":\"2026-12-11T08:10:00\",\"state\":\"Planned\",\"type\":\"Vacation\"}}}}"
+}

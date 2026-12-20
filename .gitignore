@@ -1,0 +1,16 @@
+/target
+# What a real pairing produces: the key to the controller
+credentials*.json
+*.paired-*
+# Wire records and logs of real runs
+*.jsonl
+*.log
+# What the `control` example saves before a write (rooms, schedules)
+backups/
+before-*.json
+undo-*.json
+# What the `survey` example writes with `--out`: a real controller's answers
+survey/
+survey-*/
+*-survey/
+!/crates/danfoss-link/tests/fixtures/synthetic/survey/

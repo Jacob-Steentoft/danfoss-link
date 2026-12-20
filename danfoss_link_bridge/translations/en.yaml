@@ -1,0 +1,31 @@
+configuration:
+  pairing_code:
+    name: Pairing code
+    description: >-
+      The code from the controller's touch screen, for pairing once. Codes expire quickly and work
+      for one attempt only. Remove it after the log says "Paired".
+  app_name:
+    name: Name on the controller
+    description: The name this bridge gets in the controller's list of apps when it pairs.
+  poll_seconds:
+    name: Read interval
+    description: How often the controller is read, in seconds (20 to 3600).
+  read_only:
+    name: Read only
+    description: >-
+      Show everything, change nothing: every command from Home Assistant is refused and nothing is
+      sent to the controller. On by default; switch it off once the entities look right.
+  log_level:
+    name: Log level
+    description: How much the log shows. Pairing codes, keys and passwords are never logged.
+  device_name:
+    name: Device name
+    description: >-
+      The name of the controller's device in Home Assistant; each room's device is this name and the
+      room's.
+  topic_prefix:
+    name: Topic prefix
+    description: The first part of every MQTT topic of the bridge.
+  discovery_prefix:
+    name: Discovery prefix
+    description: Home Assistant's MQTT discovery prefix. Change it only if you changed it in Home Assistant.

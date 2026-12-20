@@ -1,0 +1,18 @@
+{
+ "path": "/api/alarms/119",
+ "status": 200,
+ "status_description": "OK",
+ "headers": [],
+ "envelope_repaired": false,
+ "body": {
+  "createdDate": "2026-10-28T04:42:51",
+  "descriptionTextId": "IDS_UA2_ALERTDETAILS_BATTERY_LOW_DESCRIPTION",
+  "id": 119,
+  "isRead": false,
+  "level": "Notice",
+  "node": "RS-007",
+  "room": "Bathroom 1",
+  "titleTextId": "IDS_UA1_ALERTVIEWER_BATTERY_LOW_ALERT"
+ },
+ "frame": "{\"id\":27,\"cc_time\":61,\"data\":{\"type\":\"JsonWebResponse\",\"data\":{\"headers\":[],\"status\":200,\"statusDescription\":\"OK\",\"content\":{\"createdDate\":\"2026-10-28T04:42:51\",\"descriptionTextId\":\"IDS_UA2_ALERTDETAILS_BATTERY_LOW_DESCRIPTION\",\"id\":119,\"isRead\":false,\"level\":\"Notice\",\"node\":\"RS-007\",\"room\":\"Bathroom 1\",\"titleTextId\":\"IDS_UA1_ALERTVIEWER_BATTERY_LOW_ALERT\"}}}}"
+}

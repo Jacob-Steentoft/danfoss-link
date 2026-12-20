@@ -1,0 +1,14 @@
+# What a container build never needs (read by Docker and Podman)
+.git
+.github
+target
+**/target
+# Credentials, wire records, logs and backups of real runs
+**/credentials*.json
+**/*.paired-*
+**/*.jsonl
+**/*.log
+**/backups
+**/before-*.json
+**/undo-*.json
+**/used-pairing-codes

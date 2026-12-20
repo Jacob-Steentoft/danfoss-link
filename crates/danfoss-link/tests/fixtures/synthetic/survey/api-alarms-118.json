@@ -1,0 +1,18 @@
+{
+ "path": "/api/alarms/118",
+ "status": 200,
+ "status_description": "OK",
+ "headers": [],
+ "envelope_repaired": false,
+ "body": {
+  "createdDate": "2026-10-28T03:58:07",
+  "descriptionTextId": "IDS_UA2_ALERTVIEWER_HRV_FILTERERROR_DESCRIPTION",
+  "helpTextId": "IDS_UA2_ALERTVIEWER_HRV_FILTERWARNING_HELP",
+  "id": 118,
+  "isRead": false,
+  "level": "Warning",
+  "node": "HRV-005|Ventilation unit",
+  "titleTextId": "IDS_UA1_ALERTVIEWER_HRV_FILTERWARNING_ALERT"
+ },
+ "frame": "{\"id\":26,\"cc_time\":83,\"data\":{\"type\":\"JsonWebResponse\",\"data\":{\"headers\":[],\"status\":200,\"statusDescription\":\"OK\",\"content\":{\"createdDate\":\"2026-10-28T03:58:07\",\"descriptionTextId\":\"IDS_UA2_ALERTVIEWER_HRV_FILTERERROR_DESCRIPTION\",\"helpTextId\":\"IDS_UA2_ALERTVIEWER_HRV_FILTERWARNING_HELP\",\"id\":118,\"isRead\":false,\"level\":\"Warning\",\"node\":\"HRV-005|Ventilation unit\",\"titleTextId\":\"IDS_UA1_ALERTVIEWER_HRV_FILTERWARNING_ALERT\"}}}}"
+}

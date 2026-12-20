@@ -1,0 +1,9 @@
+{
+ "path": "/api/onoffdevices",
+ "status": 200,
+ "status_description": "OK",
+ "headers": [],
+ "envelope_repaired": false,
+ "body": [],
+ "frame": "{\"id\":7,\"cc_time\":157,\"data\":{\"type\":\"JsonWebResponse\",\"data\":{\"headers\":[],\"status\":200,\"statusDescription\":\"OK\",\"content\":[]}}}"
+}

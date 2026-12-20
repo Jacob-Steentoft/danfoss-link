@@ -1,0 +1,30 @@
+{
+ "path": "/api/alarms",
+ "status": 200,
+ "status_description": "OK",
+ "headers": [],
+ "envelope_repaired": false,
+ "body": [
+  {
+   "createdDate": "2026-10-28T03:58:07",
+   "descriptionTextId": "IDS_UA2_ALERTVIEWER_HRV_FILTERERROR_DESCRIPTION",
+   "helpTextId": "IDS_UA2_ALERTVIEWER_HRV_FILTERWARNING_HELP",
+   "id": 118,
+   "isRead": false,
+   "level": "Warning",
+   "node": "HRV-005|Ventilation unit",
+   "titleTextId": "IDS_UA1_ALERTVIEWER_HRV_FILTERWARNING_ALERT"
+  },
+  {
+   "createdDate": "2026-10-28T04:42:51",
+   "descriptionTextId": "IDS_UA2_ALERTDETAILS_BATTERY_LOW_DESCRIPTION",
+   "id": 119,
+   "isRead": false,
+   "level": "Notice",
+   "node": "RS-007",
+   "room": "Bathroom 1",
+   "titleTextId": "IDS_UA1_ALERTVIEWER_BATTERY_LOW_ALERT"
+  }
+ ],
+ "frame": "{\"id\":6,\"cc_time\":603,\"data\":{\"type\":\"JsonWebResponse\",\"data\":{\"headers\":[],\"status\":200,\"statusDescription\":\"OK\",\"content\":[{\"createdDate\":\"2026-10-28T03:58:07\",\"descriptionTextId\":\"IDS_UA2_ALERTVIEWER_HRV_FILTERERROR_DESCRIPTION\",\"helpTextId\":\"IDS_UA2_ALERTVIEWER_HRV_FILTERWARNING_HELP\",\"id\":118,\"isRead\":false,\"level\":\"Warning\",\"node\":\"HRV-005|Ventilation unit\",\"titleTextId\":\"IDS_UA1_ALERTVIEWER_HRV_FILTERWARNING_ALERT\"},{\"createdDate\":\"2026-10-28T04:42:51\",\"descriptionTextId\":\"IDS_UA2_ALERTDETAILS_BATTERY_LOW_DESCRIPTION\",\"id\":119,\"isRead\":false,\"level\":\"Notice\",\"node\":\"RS-007\",\"room\":\"Bathroom 1\",\"titleTextId\":\"IDS_UA1_ALERTVIEWER_BATTERY_LOW_ALERT\"}]}}}"
+}

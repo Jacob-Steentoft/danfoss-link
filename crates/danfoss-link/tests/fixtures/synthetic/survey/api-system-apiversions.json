@@ -1,0 +1,16 @@
+{
+ "path": "/api/system/apiversions",
+ "status": 200,
+ "status_description": "OK",
+ "headers": [],
+ "envelope_repaired": false,
+ "body": {
+  "versions": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "frame": "{\"id\":3,\"cc_time\":80,\"data\":{\"type\":\"JsonWebResponse\",\"data\":{\"headers\":[],\"status\":200,\"statusDescription\":\"OK\",\"content\":{\"versions\":[1,2,3,4]}}}}"
+}

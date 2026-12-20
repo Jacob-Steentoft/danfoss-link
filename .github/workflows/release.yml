@@ -1,0 +1,84 @@
+name: Release images
+
+# On a tag like v0.1.0: builds the bridge's image and the add-on's image for amd64 and arm64 and
+# pushes them to ghcr.io, tagged with the version. The crates are published to crates.io by hand.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+env:
+  BRIDGE_IMAGE: ghcr.io/jacob-steentoft/danfoss-link-bridge
+  ADDON_IMAGE: ghcr.io/jacob-steentoft/danfoss-link-bridge-addon
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check that the tag, the crates and the add-on have the same version
+        id: version
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          crate="$(cargo metadata --no-deps --format-version 1 \
+            | jq -r '.packages[] | select(.name == "danfoss-link-bridge") | .version')"
+          addon="$(sed -n 's/^version: "\(.*\)"$/\1/p' danfoss_link_bridge/config.yaml)"
+          echo "tag $version, crate $crate, add-on $addon"
+          if [ "$version" != "$crate" ] || [ "$version" != "$addon" ]; then
+            echo "::error::the tag, Cargo.toml and danfoss_link_bridge/config.yaml must have the same version"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Tags of the bridge's image
+        id: bridge-meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.BRIDGE_IMAGE }}
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=raw,value=latest
+
+      # The Containerfile cross-compiles on the runner's platform; its final stages only copy files.
+      - name: Build and push the bridge's image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Containerfile
+          target: bridge
+          platforms: linux/amd64,linux/arm64
+          build-args: VERSION=${{ steps.version.outputs.version }}
+          tags: ${{ steps.bridge-meta.outputs.tags }}
+          labels: ${{ steps.bridge-meta.outputs.labels }}
+          push: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      # Tagged with exactly the add-on's `version`: the tag the Supervisor pulls.
+      - name: Build and push the add-on's image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Containerfile
+          target: addon
+          platforms: linux/amd64,linux/arm64
+          build-args: VERSION=${{ steps.version.outputs.version }}
+          tags: ${{ env.ADDON_IMAGE }}:${{ steps.version.outputs.version }}
+          push: true
+          cache-from: type=gha

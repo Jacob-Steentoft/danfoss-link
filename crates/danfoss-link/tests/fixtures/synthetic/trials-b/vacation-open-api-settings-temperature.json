@@ -1,0 +1,19 @@
+{
+ "when": "vacation-open",
+ "path": "/api/settings/temperature",
+ "status": 200,
+ "body": {
+  "pauseTemperature": {
+   "maxSetpoint": 10.0,
+   "minSetpoint": 4.0,
+   "setpoint": 6.0
+  },
+  "temperatureScale": "Celcius",
+  "vacationTemperature": {
+   "maxSetpoint": 35.0,
+   "minSetpoint": 5.0,
+   "setpoint": 16.0
+  }
+ },
+ "frame": "{\"id\":5,\"cc_time\":76,\"data\":{\"type\":\"JsonWebResponse\",\"data\":{\"headers\":[],\"status\":200,\"statusDescription\":\"OK\",\"content\":{\"pauseTemperature\":{\"maxSetpoint\":10.0,\"minSetpoint\":4.0,\"setpoint\":6.0},\"temperatureScale\":\"Celcius\",\"vacationTemperature\":{\"maxSetpoint\":35.0,\"minSetpoint\":5.0,\"setpoint\":16.0}}}}}"
+}

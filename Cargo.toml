@@ -1,0 +1,15 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+license = "MIT"
+repository = "https://github.com/Jacob-Steentoft/danfoss-link"
+rust-version = "1.89"
+
+# The tests do many handshakes on brainpoolP320r1, so the dependencies (not the workspace's own
+# crates) are built with optimisation in debug builds too.
+[profile.dev.package."*"]
+opt-level = 2

@@ -1,0 +1,12 @@
+{
+ "path": "/api/modes/athome",
+ "status": 200,
+ "status_description": "OK",
+ "headers": [],
+ "envelope_repaired": false,
+ "body": {
+  "state": "Inactive",
+  "type": "AtHome"
+ },
+ "frame": "{\"id\":21,\"cc_time\":52,\"data\":{\"type\":\"JsonWebResponse\",\"data\":{\"headers\":[],\"status\":200,\"statusDescription\":\"OK\",\"content\":{\"state\":\"Inactive\",\"type\":\"AtHome\"}}}}"
+}

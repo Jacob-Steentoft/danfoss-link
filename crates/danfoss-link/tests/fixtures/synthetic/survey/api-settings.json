@@ -1,0 +1,9 @@
+{
+ "path": "/api/settings",
+ "status": 400,
+ "status_description": "Bad Request",
+ "headers": [],
+ "envelope_repaired": true,
+ "body": {},
+ "frame": "{\"id\":25,\"cc_time\":68,\"data\":{\"type\":\"JsonWebResponse\",\"data\":{\"headers\":[],\"status\":400,\"statusDescription\":\"Bad Request\",\"content\":}}}"
+}

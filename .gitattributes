@@ -1,0 +1,3 @@
+* text=auto eol=lf
+crates/danfoss-link/tests/fixtures/** -text
+crates/danfoss-link/tests/vectors/** -text
