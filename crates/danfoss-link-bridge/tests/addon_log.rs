@@ -78,6 +78,7 @@ async fn the_log_holds_no_code_token_or_password() {
             data_dir: dir.clone(),
             supervisor_url: supervisor().await,
             supervisor_token: Some(TOKEN.to_owned()),
+            supervisor_socket: None,
             relay: Some(grid.relay_addr().to_string()),
         });
         let options = AddonOptions {

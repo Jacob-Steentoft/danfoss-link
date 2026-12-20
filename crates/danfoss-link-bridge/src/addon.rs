@@ -1,8 +1,10 @@
 //! `addon`: the bridge as a Home Assistant app (add-on). The Supervisor starts the container with
-//! the user's options in `/data/options.json` and a token in `SUPERVISOR_TOKEN`; this reads the
-//! options, pairs once with the code from the options when there is no credentials file yet,
-//! asks the Supervisor for the MQTT broker (`GET http://supervisor/services/mqtt`) and runs the
-//! bridge with those settings.
+//! the user's options in `/data/options.json`, and the path of the app's Unix socket to its API in
+//! `SUPERVISOR_SOCKET` (Supervisor 2026.11 and later) or a token in `SUPERVISOR_TOKEN`; this
+//! reads the options, pairs once with the code from the options when there is no credentials file
+//! yet, asks the Supervisor for the MQTT broker (`GET /services/mqtt`: over the socket without a
+//! token when there is one, on Unix, otherwise over TCP at `http://supervisor` with the token) and
+//! runs the bridge with those settings.
 //!
 //! A pairing code is tried at most once: a hash of it is written to `/data/used-pairing-codes`
 //! before the attempt, and a code found there is refused without contacting the relay.
@@ -22,7 +24,7 @@ use danfoss_link::pairing::{PairingError, PairingOptions, pair, parse_pairing_co
 use danfoss_link::{Credentials, RelayOptions};
 use serde_json::Value;
 use sha2::{Digest, Sha256};
-use tokio::io::{AsyncReadExt, AsyncWriteExt};
+use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
 use tokio::net::TcpStream;
 
 use crate::app;
@@ -55,7 +57,7 @@ pub struct AddonArgs {
         value_name = "DIR"
     )]
     pub data_dir: PathBuf,
-    /// The address of the Supervisor's API (plain HTTP).
+    /// The address of the Supervisor's API over TCP (plain HTTP), used with `SUPERVISOR_TOKEN`.
     #[arg(
         long,
         env = "DANFOSS_SUPERVISOR_URL",
@@ -66,6 +68,10 @@ pub struct AddonArgs {
     /// The token the Supervisor gives the app (only from the environment).
     #[arg(long, env = "SUPERVISOR_TOKEN", hide = true, hide_env_values = true)]
     pub supervisor_token: Option<String>,
+    /// The app's Unix socket to the Supervisor's API (only from the environment; used on Unix,
+    /// in preference to the token).
+    #[arg(long, env = "SUPERVISOR_SOCKET", hide = true)]
+    pub supervisor_socket: Option<PathBuf>,
     /// For testing only: a relay address (`host:port`) instead of the vendor's.
     #[arg(
         long = "relay",
@@ -85,8 +91,45 @@ impl std::fmt::Debug for AddonArgs {
                 "supervisor_token",
                 &self.supervisor_token.as_ref().map(|_| "***"),
             )
+            .field("supervisor_socket", &self.supervisor_socket)
             .field("relay", &self.relay)
             .finish()
+    }
+}
+
+/// How the app reaches the Supervisor's API.
+#[derive(Clone, PartialEq, Eq)]
+pub enum Supervisor {
+    /// Over the app's Unix socket, without a token: the Supervisor knows the app by its socket.
+    #[cfg(unix)]
+    Socket(PathBuf),
+    /// Over TCP at `url` (`http://supervisor`), with the app's token.
+    Tcp { url: String, token: String },
+}
+
+impl Supervisor {
+    /// The environment variable this way comes from: `SUPERVISOR_SOCKET` or `SUPERVISOR_TOKEN`.
+    #[must_use]
+    pub fn source(&self) -> &'static str {
+        match self {
+            #[cfg(unix)]
+            Self::Socket(_) => "SUPERVISOR_SOCKET",
+            Self::Tcp { .. } => "SUPERVISOR_TOKEN",
+        }
+    }
+}
+
+impl std::fmt::Debug for Supervisor {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            #[cfg(unix)]
+            Self::Socket(path) => f.debug_tuple("Socket").field(path).finish(),
+            Self::Tcp { url, .. } => f
+                .debug_struct("Tcp")
+                .field("url", url)
+                .field("token", &"***")
+                .finish(),
+        }
     }
 }
 
@@ -243,10 +286,10 @@ pub enum AddonError {
     #[error("the options in {path} cannot be used: {reason}")]
     Options { path: String, reason: String },
     #[error(
-        "SUPERVISOR_TOKEN is not set: the `addon` command runs only as a Home Assistant app \
-         (add-on). Outside Home Assistant use `pair` and `run`"
+        "neither SUPERVISOR_SOCKET nor SUPERVISOR_TOKEN is set: the `addon` command runs only as \
+         a Home Assistant app (add-on). Outside Home Assistant use `pair` and `run`"
     )]
-    NoToken,
+    NoSupervisor,
     #[error(
         "not paired with a controller yet. On the controller's touch screen, start \
          \"pair new app\" to get a pairing code. Put \
@@ -341,6 +384,7 @@ pub struct AddonEnv {
     pub used_codes_file: PathBuf,
     pub supervisor_url: String,
     pub supervisor_token: Option<String>,
+    pub supervisor_socket: Option<PathBuf>,
     /// For testing only: a relay address instead of the vendor's.
     pub relay: Option<String>,
 }
@@ -356,10 +400,40 @@ impl AddonEnv {
             supervisor_url: args.supervisor_url.clone(),
             supervisor_token: args
                 .supervisor_token
-                .clone()
-                .filter(|t| !t.trim().is_empty()),
+                .as_deref()
+                .map(str::trim)
+                .filter(|t| !t.is_empty())
+                .map(str::to_owned),
+            supervisor_socket: args
+                .supervisor_socket
+                .as_deref()
+                .and_then(Path::to_str)
+                .map(str::trim)
+                .filter(|p| !p.is_empty())
+                .map(PathBuf::from),
             relay: args.relay.clone(),
         }
+    }
+
+    /// The way to the Supervisor: on Unix its socket when there is one, otherwise TCP with the
+    /// token.
+    ///
+    /// # Errors
+    ///
+    /// [`AddonError::NoSupervisor`] when there is neither.
+    pub fn supervisor(&self) -> Result<Supervisor, AddonError> {
+        #[cfg(unix)]
+        if let Some(socket) = &self.supervisor_socket {
+            return Ok(Supervisor::Socket(socket.clone()));
+        }
+        let token = self
+            .supervisor_token
+            .clone()
+            .ok_or(AddonError::NoSupervisor)?;
+        Ok(Supervisor::Tcp {
+            url: self.supervisor_url.clone(),
+            token,
+        })
     }
 
     /// Reads the options file.
@@ -430,15 +504,16 @@ pub async fn prepare(
     options: &AddonOptions,
     stop: impl Future<Output = ()>,
 ) -> Result<RunSettings, AddonError> {
-    let token = env.supervisor_token.as_deref().ok_or(AddonError::NoToken)?;
+    let supervisor = env.supervisor()?;
     ensure_credentials(env, options, stop).await?;
-    let service = mqtt_service(&env.supervisor_url, token).await?;
+    let service = mqtt_service(&supervisor).await?;
     if service.ssl {
         return Err(AddonError::SslNotSupported);
     }
     tracing::info!(
         broker = format!("{}:{}", service.host, service.port),
         with_user = service.username.is_some(),
+        source = supervisor.source(),
         "the MQTT broker from the Supervisor"
     );
     let args = RunArgs {
@@ -611,14 +686,14 @@ impl<'a> UsedCodes<'a> {
     }
 }
 
-/// Asks the Supervisor at `base` (`http://supervisor`) for the MQTT service.
+/// Asks the Supervisor for the MQTT service.
 ///
 /// # Errors
 ///
 /// [`AddonError::Supervisor`]: no answer, an error status, or an answer without a host and port.
-pub async fn mqtt_service(base: &str, token: &str) -> Result<MqttService, AddonError> {
+pub async fn mqtt_service(supervisor: &Supervisor) -> Result<MqttService, AddonError> {
     let (status, body) =
-        tokio::time::timeout(SUPERVISOR_TIMEOUT, http_get(base, "/services/mqtt", token))
+        tokio::time::timeout(SUPERVISOR_TIMEOUT, http_get(supervisor, "/services/mqtt"))
             .await
             .map_err(|_| {
                 AddonError::Supervisor("the Supervisor did not answer in time".to_owned())
@@ -673,8 +748,22 @@ pub async fn mqtt_service(base: &str, token: &str) -> Result<MqttService, AddonE
     })
 }
 
-/// One `GET` over plain HTTP/1.1: the status and the body.
-async fn http_get(base: &str, path: &str, token: &str) -> Result<(u16, Vec<u8>), String> {
+/// One `GET` of `path` from the Supervisor over plain HTTP/1.1: the status and the body.
+async fn http_get(supervisor: &Supervisor, path: &str) -> Result<(u16, Vec<u8>), String> {
+    match supervisor {
+        #[cfg(unix)]
+        Supervisor::Socket(socket) => {
+            let stream = tokio::net::UnixStream::connect(socket)
+                .await
+                .map_err(|error| format!("cannot connect to {}: {error}", socket.display()))?;
+            exchange(stream, "supervisor", path, None).await
+        }
+        Supervisor::Tcp { url, token } => tcp_get(url, path, token).await,
+    }
+}
+
+/// One `GET` of `path` below `base` (`http://host[:port][/prefix]`) with `token`.
+async fn tcp_get(base: &str, path: &str, token: &str) -> Result<(u16, Vec<u8>), String> {
     let rest = base
         .strip_prefix("http://")
         .ok_or_else(|| format!("{base} is not an http:// address"))?;
@@ -696,11 +785,28 @@ async fn http_get(base: &str, path: &str, token: &str) -> Result<(u16, Vec<u8>),
     } else {
         format!("/{prefix}{path}")
     };
-    let mut stream = TcpStream::connect(&connect_to)
+    let stream = TcpStream::connect(&connect_to)
         .await
         .map_err(|error| format!("cannot connect to {authority}: {error}"))?;
+    exchange(stream, authority, &target, Some(token)).await
+}
+
+/// Sends `GET target` with `Host: host` (and the token, if any) on `stream` and reads the
+/// answer up to the end of the connection.
+async fn exchange<S>(
+    mut stream: S,
+    host: &str,
+    target: &str,
+    token: Option<&str>,
+) -> Result<(u16, Vec<u8>), String>
+where
+    S: AsyncRead + AsyncWrite + Unpin,
+{
+    let authorization = token
+        .map(|token| format!("Authorization: Bearer {token}\r\n"))
+        .unwrap_or_default();
     let request = format!(
-        "GET {target} HTTP/1.1\r\nHost: {authority}\r\nAuthorization: Bearer {token}\r\n\
+        "GET {target} HTTP/1.1\r\nHost: {host}\r\n{authorization}\
          Accept: application/json\r\nUser-Agent: danfoss-link-bridge\r\nConnection: close\r\n\r\n"
     );
     stream
@@ -828,30 +934,62 @@ mod tests {
         )
     }
 
+    /// Reads one request from `stream`, keeps it in `seen` and gives `answer`.
+    async fn serve<S: AsyncRead + AsyncWrite + Unpin>(
+        mut stream: S,
+        answer: &str,
+        seen: &Mutex<Vec<String>>,
+    ) {
+        let mut request = Vec::new();
+        let mut buf = [0u8; 1024];
+        while !request.windows(4).any(|w| w == b"\r\n\r\n") {
+            let n = stream.read(&mut buf).await.unwrap_or(0);
+            if n == 0 {
+                break;
+            }
+            request.extend_from_slice(&buf[..n]);
+        }
+        seen.lock()
+            .unwrap()
+            .push(String::from_utf8_lossy(&request).into_owned());
+        let _ = stream.write_all(answer.as_bytes()).await;
+        let _ = stream.shutdown().await;
+    }
+
     async fn supervisor(answer: String) -> FakeSupervisor {
         let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
         let url = format!("http://{}", listener.local_addr().unwrap());
         let requests = Arc::new(Mutex::new(Vec::new()));
         let seen = requests.clone();
         tokio::spawn(async move {
-            while let Ok((mut stream, _)) = listener.accept().await {
-                let mut request = Vec::new();
-                let mut buf = [0u8; 1024];
-                while !request.windows(4).any(|w| w == b"\r\n\r\n") {
-                    let n = stream.read(&mut buf).await.unwrap_or(0);
-                    if n == 0 {
-                        break;
-                    }
-                    request.extend_from_slice(&buf[..n]);
-                }
-                seen.lock()
-                    .unwrap()
-                    .push(String::from_utf8_lossy(&request).into_owned());
-                let _ = stream.write_all(answer.as_bytes()).await;
-                let _ = stream.shutdown().await;
+            while let Ok((stream, _)) = listener.accept().await {
+                serve(stream, &answer, &seen).await;
             }
         });
         FakeSupervisor { url, requests }
+    }
+
+    /// A Supervisor on a Unix socket in `dir` that gives `answer` to every request: the
+    /// socket's path and the requests.
+    #[cfg(unix)]
+    fn socket_supervisor(dir: &TempDir, answer: String) -> (PathBuf, Arc<Mutex<Vec<String>>>) {
+        let path = dir.0.join("supervisor.sock");
+        let listener = tokio::net::UnixListener::bind(&path).unwrap();
+        let requests = Arc::new(Mutex::new(Vec::new()));
+        let seen = requests.clone();
+        tokio::spawn(async move {
+            while let Ok((stream, _)) = listener.accept().await {
+                serve(stream, &answer, &seen).await;
+            }
+        });
+        (path, requests)
+    }
+
+    fn tcp(url: &str) -> Supervisor {
+        Supervisor::Tcp {
+            url: url.to_owned(),
+            token: TOKEN.to_owned(),
+        }
     }
 
     fn mosquitto() -> String {
@@ -867,6 +1005,7 @@ mod tests {
             data_dir: dir.0.clone(),
             supervisor_url: supervisor.to_owned(),
             supervisor_token: Some(TOKEN.to_owned()),
+            supervisor_socket: None,
             relay: relay.map(|grid| grid.relay_addr().to_string()),
         })
     }
@@ -935,7 +1074,7 @@ mod tests {
     #[tokio::test]
     async fn the_broker_comes_from_the_supervisor_with_the_token() {
         let fake = supervisor(mosquitto()).await;
-        let service = mqtt_service(&fake.url, TOKEN).await.unwrap();
+        let service = mqtt_service(&tcp(&fake.url)).await.unwrap();
         assert_eq!(
             service,
             MqttService {
@@ -953,6 +1092,106 @@ mod tests {
             "{request}"
         );
         assert!(request.contains(&format!("Authorization: Bearer {TOKEN}\r\n")));
+        assert!(format!("{:?}", tcp(&fake.url)).contains("***"));
+        assert!(!format!("{:?}", tcp(&fake.url)).contains(TOKEN));
+    }
+
+    #[test]
+    fn the_socket_is_preferred_to_the_token_and_one_of_them_is_needed() {
+        let dir = TempDir::new();
+        let mut env = env(&dir, "http://supervisor", None);
+        assert_eq!(env.supervisor().unwrap(), tcp("http://supervisor"));
+        assert_eq!(env.supervisor().unwrap().source(), "SUPERVISOR_TOKEN");
+        env.supervisor_token = None;
+        assert!(matches!(env.supervisor(), Err(AddonError::NoSupervisor)));
+        let args = |socket: &str, token: Option<&str>| AddonArgs {
+            data_dir: dir.0.clone(),
+            supervisor_url: "http://supervisor".to_owned(),
+            supervisor_token: token.map(str::to_owned),
+            supervisor_socket: Some(PathBuf::from(socket)),
+            relay: None,
+        };
+        let blank = AddonEnv::new(&args("  ", Some(" t ")));
+        assert_eq!(blank.supervisor_socket, None);
+        assert_eq!(blank.supervisor_token.as_deref(), Some("t"));
+        let both = AddonEnv::new(&args(" /run/s.sock\n", Some(TOKEN)));
+        assert_eq!(both.supervisor_socket, Some(PathBuf::from("/run/s.sock")));
+        #[cfg(unix)]
+        {
+            let socket = Supervisor::Socket(PathBuf::from("/run/s.sock"));
+            assert_eq!(both.supervisor().unwrap(), socket);
+            assert_eq!(socket.source(), "SUPERVISOR_SOCKET");
+            let only = AddonEnv::new(&args("/run/s.sock", None));
+            assert_eq!(only.supervisor().unwrap(), socket);
+        }
+        #[cfg(not(unix))]
+        {
+            assert_eq!(both.supervisor().unwrap().source(), "SUPERVISOR_TOKEN");
+            let only = AddonEnv::new(&args("/run/s.sock", None));
+            assert!(matches!(only.supervisor(), Err(AddonError::NoSupervisor)));
+        }
+    }
+
+    #[cfg(unix)]
+    #[tokio::test]
+    async fn over_the_socket_the_broker_is_asked_for_without_a_token() {
+        let dir = TempDir::new();
+        let (path, requests) = socket_supervisor(&dir, mosquitto());
+        let service = mqtt_service(&Supervisor::Socket(path)).await.unwrap();
+        assert_eq!(service.host, "core-mosquitto");
+        assert_eq!(service.port, 1883);
+        assert_eq!(service.username.as_deref(), Some("addons"));
+        let request = requests.lock().unwrap()[0].clone();
+        assert!(
+            request.starts_with("GET /services/mqtt HTTP/1.1\r\n"),
+            "{request}"
+        );
+        assert!(request.contains("\r\nHost: supervisor\r\n"), "{request}");
+        assert!(
+            !request.to_ascii_lowercase().contains("authorization"),
+            "{request}"
+        );
+    }
+
+    #[cfg(unix)]
+    #[tokio::test]
+    async fn an_error_or_no_listener_on_the_socket_is_reported() {
+        let dir = TempDir::new();
+        let (path, _) = socket_supervisor(
+            &dir,
+            answer(
+                "403 Forbidden",
+                r#"{"result":"error","message":"No access to mqtt service!"}"#,
+            ),
+        );
+        let error = mqtt_service(&Supervisor::Socket(path))
+            .await
+            .unwrap_err()
+            .to_string();
+        assert!(error.contains("403"), "{error}");
+        assert!(error.contains("No access to mqtt service!"), "{error}");
+        let missing = Supervisor::Socket(dir.0.join("missing.sock"));
+        let error = mqtt_service(&missing).await.unwrap_err().to_string();
+        assert!(error.contains("missing.sock"), "{error}");
+    }
+
+    #[cfg(unix)]
+    #[tokio::test]
+    async fn with_only_the_socket_it_pairs_and_runs_with_the_supervisors_broker() {
+        limited(async {
+            let grid = FakeGrid::start(GridConfig::default()).await.unwrap();
+            let dir = TempDir::new();
+            let (path, requests) = socket_supervisor(&dir, mosquitto());
+            let mut env = env(&dir, "http://127.0.0.1:9", Some(&grid));
+            env.supervisor_token = None;
+            env.supervisor_socket = Some(path);
+            let settings = prepare(&env, &with_code(CODE), never()).await.unwrap();
+            assert_eq!(settings.broker, "core-mosquitto:1883");
+            assert_eq!(settings.user.as_deref(), Some("addons"));
+            assert!(env.credentials_file.exists());
+            assert_eq!(requests.lock().unwrap().len(), 1);
+        })
+        .await;
     }
 
     #[tokio::test]
@@ -964,7 +1203,7 @@ mod tests {
                 .to_owned(),
         )
         .await;
-        let service = mqtt_service(&fake.url, TOKEN).await.unwrap();
+        let service = mqtt_service(&tcp(&fake.url)).await.unwrap();
         assert_eq!(service.host, "broker");
         assert_eq!(service.port, 1884);
         assert_eq!(service.username, None);
@@ -978,15 +1217,12 @@ mod tests {
             r#"{"result":"error","message":"No MQTT service"}"#,
         ))
         .await;
-        let error = mqtt_service(&fake.url, TOKEN)
-            .await
-            .unwrap_err()
-            .to_string();
+        let error = mqtt_service(&tcp(&fake.url)).await.unwrap_err().to_string();
         assert!(error.contains("400"), "{error}");
         assert!(error.contains("No MQTT service"), "{error}");
         let fake = supervisor(answer("200 OK", "{}")).await;
-        assert!(mqtt_service(&fake.url, TOKEN).await.is_err());
-        assert!(mqtt_service("https://supervisor", TOKEN).await.is_err());
+        assert!(mqtt_service(&tcp(&fake.url)).await.is_err());
+        assert!(mqtt_service(&tcp("https://supervisor")).await.is_err());
     }
 
     #[test]
@@ -1013,7 +1249,7 @@ mod tests {
         no_token.supervisor_token = None;
         assert!(matches!(
             prepare(&no_token, &AddonOptions::default(), never()).await,
-            Err(AddonError::NoToken)
+            Err(AddonError::NoSupervisor)
         ));
         let fake = supervisor(mosquitto()).await;
         let error = prepare(

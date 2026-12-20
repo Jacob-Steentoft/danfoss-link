@@ -23,6 +23,6 @@ First release. Tested against one controller with firmware 4.2.1797.
 - `run`: the controller in Home Assistant over MQTT discovery: a thermostat per room, the house
   modes, the weekly schedules, the alarms, and a read-only mode.
 - `pair`, `rooms`, `survey` and `control` to set it up and look at the controller.
-- `addon`: runs as a Home Assistant add-on, with the broker from the Supervisor and pairing once
-  from the add-on's options.
+- `addon`: runs as a Home Assistant add-on, with the broker from the Supervisor (over the
+  add-on's Unix socket on Supervisor 2026.11 and later) and pairing once from the add-on's options.
 - A container image (`ghcr.io/jacob-steentoft/danfoss-link-bridge`) and a Home Assistant add-on.
