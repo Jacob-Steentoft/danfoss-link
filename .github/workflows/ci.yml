@@ -86,3 +86,39 @@ jobs:
         uses: frenck/action-addon-linter@v2
         with:
           path: ./danfoss_link_bridge
+
+  supervisor:
+    name: the add-on under a real Supervisor
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-unknown-linux-musl
+      - uses: Swatinem/rust-cache@v2
+      - name: Build the fake relay and controller (static)
+        run: >-
+          cargo build --locked --release -p danfoss-link --features testing
+          --example fake_grid --target x86_64-unknown-linux-musl
+        env:
+          CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER: rust-lld
+      - name: Read the add-on's version
+        id: version
+        run: |
+          version="$(sed -n 's/^version: "\(.*\)"$/\1/p' danfoss_link_bridge/config.yaml)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v4
+      - name: Build the add-on's image (amd64)
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: Containerfile
+          target: addon
+          platforms: linux/amd64
+          build-args: VERSION=${{ steps.version.outputs.version }}
+          load: true
+          tags: danfoss-link-bridge-addon:ci
+          cache-from: type=gha
+      - name: Install and run the add-on under the Supervisor
+        run: .github/supervisor-test.sh

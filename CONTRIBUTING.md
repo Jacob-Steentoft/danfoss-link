@@ -45,6 +45,12 @@ they start `openssl` or `python` (an independent TLS server); run them with
   `docs/protocol.md` as a fact and into a fixture as made-up data of the same shape.
 - The fixtures that come from generator scripts are described in
   `crates/danfoss-link/tests/fixtures/README.md`.
+- `.github/supervisor-test.sh` installs the add-on's image under a real Supervisor and Home
+  Assistant (Home Assistant's app devcontainer), beside the Mosquitto broker app and `fake_grid`,
+  and checks that it waits for a code without one, pairs with the fake's code, gets the broker
+  over the Supervisor's socket, shows its thermostats in Home Assistant and stops in time. CI runs
+  it (job `supervisor` in `.github/workflows/ci.yml`, which shows how to build the image and a
+  static `fake_grid` first); locally it needs Docker that can run privileged containers.
 - A bug fix comes with a test that fails without it.
 
 ## Commits and pull requests
