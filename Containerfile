@@ -26,8 +26,8 @@ ENV CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER=rust-lld \
     CARGO_PROFILE_RELEASE_STRIP=symbols \
     CARGO_TERM_COLOR=never
 COPY . .
-RUN --mount=type=cache,target=/usr/local/cargo/registry \
-    --mount=type=cache,target=/src/target \
+RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
+    --mount=type=cache,target=/src/target,sharing=locked \
     target="$(cat /rust-target)" \
     && cargo build --locked --release -p danfoss-link-bridge --target "$target" \
     && cp "target/$target/release/danfoss-link-bridge" /rootfs/danfoss-link-bridge
