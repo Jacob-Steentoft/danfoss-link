@@ -61,31 +61,23 @@ they start `openssl` or `python` (an independent TLS server); run them with
 
 ## Releasing
 
-The crates, the container images and the Home Assistant add-on share one version.
+The crates, the container images and the Home Assistant add-on share one version. `main` takes
+changes through pull requests only (rebase merges, all checks green), and `v*` tags cannot be
+moved or deleted.
 
-1. Set the new version in the root `Cargo.toml` (`workspace.package.version`), in the two
-   `danfoss-link` dependencies of `crates/danfoss-link-bridge/Cargo.toml`, and in
+1. In a pull request, set the new version in the root `Cargo.toml` (`workspace.package.version`),
+   in the two `danfoss-link` dependencies of `crates/danfoss-link-bridge/Cargo.toml`, and in
    `danfoss_link_bridge/config.yaml`, and add it to `CHANGELOG.md` and
-   `danfoss_link_bridge/CHANGELOG.md`. Commit.
-2. Push **only the tag** first: `git tag v0.2.0 && git push origin v0.2.0`. The `Release images`
-   workflow checks that the versions match, then builds and pushes
+   `danfoss_link_bridge/CHANGELOG.md`. Merge it when the checks are green.
+2. Tag the merged commit on `main` and push the tag at once:
+   `git pull && git tag -a v0.2.0 -m "danfoss-link 0.2.0" && git push origin v0.2.0`. The `Release`
+   workflow checks that the versions match, builds and pushes
    `ghcr.io/jacob-steentoft/danfoss-link-bridge` and `ghcr.io/jacob-steentoft/danfoss-link-bridge-addon`
-   for amd64 and arm64. After the very first release, make both packages public on GitHub.
-3. When the images are there, push `main`. Home Assistant reads the add-on's version from `main`,
-   so this order keeps it from offering an update whose image does not exist yet.
-4. Publish the crates by hand: `cargo publish -p danfoss-link`, then
-   `cargo publish -p danfoss-link-bridge`.
-
-### The first release
-
-Until version 0.1.0 is released, `cargo install danfoss-link-bridge` and the images
-`ghcr.io/jacob-steentoft/danfoss-link-bridge:0.1.0` that the guides name do not exist. The first
-release goes in this order:
-
-1. Publish the crates: `cargo publish -p danfoss-link`, then `cargo publish -p danfoss-link-bridge`.
-2. Push the tag `v0.1.0`: the `Release images` workflow builds and pushes both images.
-3. Make both packages on ghcr.io public (the package settings on GitHub).
-4. Make the repository public.
+   for amd64 and arm64, and then publishes the crates of that version that are not on crates.io
+   yet, through crates.io trusted publishing (no token). Home Assistant reads the add-on's version
+   from `main`, so for the minutes between the merge and the images an update of the add-on fails
+   and can be tried again.
+3. Make a GitHub release for the tag with the version's section of `CHANGELOG.md`.
 
 ## Licence
 
